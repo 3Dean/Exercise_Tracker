@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workout Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Workout Tracker</p>
+        <h1>Log your daily training</h1>
+        <p class="intro">Track workouts, basic nutrition, energy, waist measurements, and notes in your browser.</p>
+      </div>
+    </header>
+
+    <section class="panel summary-panel">
+      <h2>Summary</h2>
+      <div class="summary-grid">
+        <article class="summary-card">
+          <span>Total Workouts</span>
+          <strong id="totalWorkouts">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Current Streak</span>
+          <strong id="currentStreak">0 days</strong>
+        </article>
+        <article class="summary-card">
+          <span>Latest Waist</span>
+          <strong id="latestWaist">-</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Add Entry</h2>
+      <form id="entryForm" class="entry-form">
+        <div class="form-grid">
+          <label>
+            Date
+            <input type="date" name="date" required>
+          </label>
+          <label>
+            Day Type
+            <select name="dayType">
+              <option value="">Select day type</option>
+              <option value="Push">Push</option>
+              <option value="Pull">Pull</option>
+              <option value="Legs">Legs</option>
+              <option value="Core">Core</option>
+              <option value="Full Body">Full Body</option>
+              <option value="Rest">Rest</option>
+            </select>
+          </label>
+          <label>
+            Pushups
+            <input type="number" name="pushups" min="0" value="0">
+          </label>
+          <label>
+            Triangle Pushups
+            <input type="number" name="trianglePushups" min="0" value="0">
+          </label>
+          <label>
+            Rows
+            <input type="number" name="rows" min="0" value="0">
+          </label>
+          <label>
+            Squats
+            <input type="number" name="squats" min="0" value="0">
+          </label>
+          <label>
+            Core
+            <input type="number" name="core" min="0" value="0">
+          </label>
+          <label>
+            Plank
+            <input type="number" name="plank" min="0" value="0">
+          </label>
+          <label>
+            Energy
+            <input type="number" name="energy" min="1" max="10" placeholder="1-10">
+          </label>
+          <label>
+            Waist
+            <input type="number" name="waist" min="0" step="0.1" placeholder="Inches or cm">
+          </label>
+        </div>
+
+        <label class="notes-field">
+          Notes
+          <textarea name="notes" rows="4" placeholder="How did the workout feel?"></textarea>
+        </label>
+
+        <button type="submit" class="save-button">Save Entry</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>Saved Entries</h2>
+        <p id="emptyState" class="empty-state">No entries saved yet.</p>
+      </div>
+      <div id="entriesList" class="entries-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
